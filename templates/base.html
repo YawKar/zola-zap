@@ -60,6 +60,38 @@ body>footer img,body>footer svg{width:1em;height:1em;vertical-align:middle}
 nav{display:flex;gap:.5rem;margin:1.5rem 0}nav a{flex:1;display:flex;flex-direction:column;align-items:center;overflow:hidden;font-weight:bold}nav img,nav svg{width:2rem;height:2rem;margin-bottom:.25rem}nav a .s{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.5rem}.g a{aspect-ratio:1;display:flex;align-items:center;justify-content:center}.g img{object-fit:contain;max-height:100%;max-width:100%}
 .p{list-style:none;padding:0}.p ul{margin:0}.p>li{display:flex;gap:1rem;margin-bottom:1rem}.p time{display:flex;flex-direction:column;align-items:center;min-width:3rem;margin:.25rem 0}.p time span:first-child{font-size:1.5em;line-height:1}
+ul, ol {
+  list-style: none;
+  padding-left: 0;
+}
+
+ol {
+  counter-reset: list-item; /* Starts the custom numbering */
+}
+
+/* Shared layout for all list items */
+ul li, ol li {
+  position: relative;
+  padding-left: 1.5em; /* Gives enough room for both dashes and numbers */
+}
+
+/* Unordered list dashes */
+ul li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+}
+
+/* Ordered list numbers */
+ol li {
+  counter-increment: list-item;
+}
+
+ol li::before {
+  content: counter(list-item) ".";
+  position: absolute;
+  left: 0;
+}
 .lb{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;z-index:999;cursor:pointer}.lb img{max-width:95vw;max-height:95vh}
 @media(max-width:30em){html{font-size:.9rem}header .desc{display:none}{% if nav_count >= 6 %}nav{flex-wrap:wrap;row-gap:1.5rem}nav a{flex-basis:{{basis}}%}{% endif %}}
 .footnote-definition{font-size:.85rem;margin:0 0 .5em;display:flex;gap:.5em}.footnote-definition-label{min-width:1.5em}.footnote-definition p{margin:0}.footnote-reference{margin:0 .15em}
